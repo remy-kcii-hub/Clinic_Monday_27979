@@ -1,0 +1,361 @@
+{
+  "info": {
+    "_postman_id": "3a5939e5-e7b1-4fc1-b4c3-0c52c70eb7dd",
+    "name": "clinic-quiz.postman_collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38779362"
+  },
+  "item": [
+    {
+      "name": "Find patients by last name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/patients/by-last-name?lastName=uwase",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "patients",
+            "by-last-name"
+          ],
+          "query": [
+            {
+              "key": "lastName",
+              "value": "uwase"
+            }
+          ]
+        }
+      },
+      "response": [{"dateOfBirth":"1990-02-10T00:00:00.000Z","firstName":"Alice","id":"fba96093-4947-49fd-bf57-77c3952f182d","lastName":"Uwase"},{"dateOfBirth":"1995-06-20T00:00:00.000Z","firstName":"Zoe","id":"49d4f971-bce1-4c88-9167-ffe292a96862","lastName":"Uwase"}]
+    },
+    {
+      "name": "Appointments by status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/by-status?status=SCHEDULED",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "by-status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "SCHEDULED"
+            }
+          ]
+        }
+      },
+      "response": [{"appointmentDate":"2026-10-02","doctor":{"dateOfBirth":"1975-11-05T00:00:00.000Z","firstName":"Patrick","id":"353bfd19-f80b-4e03-962b-9c8fcd5a6602","lastName":"Habimana","office":{"id":"c75d88f2-bd45-4394-b9a5-de9b72a642f1","name":"Rubavu Branch Health Room","officeNumber":101}},"id":"fdf36edf-c201-4904-bbeb-8d075fd76dea","patient":{"dateOfBirth":"1992-01-14T00:00:00.000Z","firstName":"Marie","id":"332bfa99-7f11-42de-9ce1-8aa499e21ab1","lastName":"Uwimana"},"reason":"Seed appointment","status":"SCHEDULED"},{"appointmentDate":"2026-10-05","doctor":{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null},"id":"67e6b573-9711-43d1-bbd3-8ae32ce3b820","patient":{"dateOfBirth":"1992-01-14T00:00:00.000Z","firstName":"Marie","id":"332bfa99-7f11-42de-9ce1-8aa499e21ab1","lastName":"Uwimana"},"reason":"Seed appointment","status":"SCHEDULED"}]
+    },
+    {
+      "name": "Appointments in a date range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/between?start=2026-10-01&end=2026-10-31",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "between"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "2026-10-01"
+            },
+            {
+              "key": "end",
+              "value": "2026-10-31"
+            }
+          ]
+        }
+      },
+      "response": [{"appointmentDate":"2026-10-02","doctor":{"dateOfBirth":"1975-11-05T00:00:00.000Z","firstName":"Patrick","id":"353bfd19-f80b-4e03-962b-9c8fcd5a6602","lastName":"Habimana","office":{"id":"c75d88f2-bd45-4394-b9a5-de9b72a642f1","name":"Rubavu Branch Health Room","officeNumber":101}},"id":"fdf36edf-c201-4904-bbeb-8d075fd76dea","patient":{"dateOfBirth":"1992-01-14T00:00:00.000Z","firstName":"Marie","id":"332bfa99-7f11-42de-9ce1-8aa499e21ab1","lastName":"Uwimana"},"reason":"Seed appointment","status":"SCHEDULED"},{"appointmentDate":"2026-10-03","doctor":{"dateOfBirth":"1982-03-19T00:00:00.000Z","firstName":"Diane","id":"6c982a39-eba1-4320-a353-175ed8ead55b","lastName":"Ingabire","office":{"id":"e82b4a10-2822-4856-a6a7-61c81c344383","name":"Huye Community Health Room","officeNumber":102}},"id":"c9d12124-4489-481f-9318-386127e21305","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi"},"reason":"Seed appointment","status":"CONFIRMED"},{"appointmentDate":"2026-10-05","doctor":{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null},"id":"67e6b573-9711-43d1-bbd3-8ae32ce3b820","patient":{"dateOfBirth":"1992-01-14T00:00:00.000Z","firstName":"Marie","id":"332bfa99-7f11-42de-9ce1-8aa499e21ab1","lastName":"Uwimana"},"reason":"Seed appointment","status":"SCHEDULED"},{"appointmentDate":"2026-10-10","doctor":{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null},"id":"e7f5e9c8-af57-4dd2-8b07-09373b124560","patient":{"dateOfBirth":"1987-06-08T00:00:00.000Z","firstName":"Eric","id":"3d248a16-5389-48ce-bd0e-28bba4c82535","lastName":"Nsengiyumva"},"reason":"Seed appointment","status":"COMPLETED"}]
+    },
+    {
+      "name": "Doctors by specialization",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"doctorId\": \"175b0222-90d5-40b6-a31a-41445e3460e8\",\r\n  \"patientId\": \"332bfa99-7f11-42de-9ce1-8aa499e21ab1\",\r\n  \"appointmentDate\": \"2026-10-05\",\r\n  \"reason\": \"Routine consultation\",\r\n  \"status\": \"PENDING\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/by-specialization?name=cardiology",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "by-specialization"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "cardiology"
+            }
+          ]
+        }
+      },
+      "response": [{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null}]
+    },
+    {
+      "name": "Doctors without an office",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/without-office",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "without-office"
+          ]
+        }
+      },
+      "response": [{"dateOfBirth":"1981-09-30T00:00:00.000Z","firstName":"Samuel","id":"175b0222-90d5-40b6-a31a-41445e3460e8","lastName":"Bizimana","office":null},{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null}]
+    },
+    {
+      "name": "Specializations nobody offers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/specializations/unused",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "specializations",
+            "unused"
+          ]
+        }
+      },
+      "response": [{"doctors":[],"id":"613f0b2d-857b-4b46-8c10-fc55cfbf0d86","name":"Neurology"}]
+    },
+    {
+      "name": "Patients of a doctor",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/patients/of-doctor/175b0222-90d5-40b6-a31a-41445e3460e8",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "patients",
+            "of-doctor",
+            "175b0222-90d5-40b6-a31a-41445e3460e8"
+          ]
+        }
+      },
+      "response": [{"dateOfBirth":"1992-01-14T00:00:00.000Z","firstName":"Marie","id":"332bfa99-7f11-42de-9ce1-8aa499e21ab1","lastName":"Uwimana"}]
+    },
+    {
+      "name": "Appointments per status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/stats/by-status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "stats",
+            "by-status"
+          ]
+        }
+      },
+      "response": [["SCHEDULED",2],["PENDING",2],["CONFIRMED",2],["COMPLETED",2],["CANCELLED",1]]
+    },
+    {
+      "name": "Frequent patients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/patients/frequent?min=3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "patients",
+            "frequent"
+          ],
+          "query": [
+            {
+              "key": "min",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "response": [{"dateOfBirth":"1992-01-14T00:00:00.000Z","firstName":"Marie","id":"332bfa99-7f11-42de-9ce1-8aa499e21ab1","lastName":"Uwimana"}]
+    },
+    {
+      "name": "Busiest office",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/offices/busiest",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "offices",
+            "busiest"
+          ]
+        }
+      },
+      "response": ["Rubavu Branch Health Room",101,2]
+    },
+    {
+      "name": "Doctor is absent",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/cancel-day?doctorId=175b0222-90d5-40b6-a31a-41445e3460e8&date=2026-10-20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "cancel-day"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "175b0222-90d5-40b6-a31a-41445e3460e8"
+            },
+            {
+              "key": "date",
+              "value": "2026-10-20"
+            }
+          ]
+        }
+      },
+      "response": "0 appointments cancelled"
+    },
+    {
+      "name": "Appointments page by page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/page?page=0&size=5&sort=appointmentDate,desc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "page"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            },
+            {
+              "key": "sort",
+              "value": "appointmentDate,desc"
+            }
+          ]
+        }
+      },
+      "response": {"content":[{"appointmentDate":"2026-11-05","doctor":{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null},"id":"1889e1dd-afb8-44bd-9a44-664445be200d","patient":{"dateOfBirth":"1970-12-03T00:00:00.000Z","firstName":"Theogene","id":"42929d17-3971-44b5-a24d-e8fdae3c6a8d","lastName":"Rukundo"},"reason":"Seed appointment","status":"CANCELLED"},{"appointmentDate":"2026-11-03","doctor":{"dateOfBirth":"1982-03-19T00:00:00.000Z","firstName":"Diane","id":"6c982a39-eba1-4320-a353-175ed8ead55b","lastName":"Ingabire","office":{"id":"e82b4a10-2822-4856-a6a7-61c81c344383","name":"Huye Community Health Room","officeNumber":102}},"id":"bebd9041-bd55-4cc1-80b1-b3bdbb7ceeea","patient":{"dateOfBirth":"1970-12-03T00:00:00.000Z","firstName":"Theogene","id":"42929d17-3971-44b5-a24d-e8fdae3c6a8d","lastName":"Rukundo"},"reason":"Seed appointment","status":"PENDING"},{"appointmentDate":"2026-11-02","doctor":{"dateOfBirth":"1975-11-05T00:00:00.000Z","firstName":"Patrick","id":"353bfd19-f80b-4e03-962b-9c8fcd5a6602","lastName":"Habimana","office":{"id":"c75d88f2-bd45-4394-b9a5-de9b72a642f1","name":"Rubavu Branch Health Room","officeNumber":101}},"id":"f3f0d232-6dd7-43d1-9068-ed0fc7f31cbb","patient":{"dateOfBirth":"1987-06-08T00:00:00.000Z","firstName":"Eric","id":"3d248a16-5389-48ce-bd0e-28bba4c82535","lastName":"Nsengiyumva"},"reason":"Seed appointment","status":"COMPLETED"},{"appointmentDate":"2026-11-01","doctor":{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null},"id":"67090c4d-06f0-44ec-98d2-e48e28ac023a","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi"},"reason":"Seed appointment","status":"CONFIRMED"},{"appointmentDate":"2026-10-10","doctor":{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null},"id":"e7f5e9c8-af57-4dd2-8b07-09373b124560","patient":{"dateOfBirth":"1987-06-08T00:00:00.000Z","firstName":"Eric","id":"3d248a16-5389-48ce-bd0e-28bba4c82535","lastName":"Nsengiyumva"},"reason":"Seed appointment","status":"COMPLETED"}],"empty":false,"first":true,"last":false,"number":0,"numberOfElements":5,"pageable":{"offset":0,"pageNumber":0,"pageSize":5,"paged":true,"sort":{"empty":false,"sorted":true,"unsorted":false},"unpaged":false},"size":5,"sort":{"empty":false,"sorted":true,"unsorted":false},"totalElements":9,"totalPages":2}
+    },
+    {
+      "name": "Clean old cancellations",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/cancelled-before?date=2026-10-15",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "cancelled-before"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-10-15"
+            }
+          ]
+        }
+      },
+      "response": "0 appointments deleted"
+    }
+  ]
+}
