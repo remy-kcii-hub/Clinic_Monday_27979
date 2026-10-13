@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,7 +19,6 @@ public class OfficeService {
     private final OfficeRepository officeRepository;
     private final AppointmentRepository appointmentRepository;
 
-    @Autowired
     public OfficeService(OfficeRepository officeRepository,
                          AppointmentRepository appointmentRepository) {
         this.officeRepository = officeRepository;
@@ -35,6 +33,11 @@ public class OfficeService {
     @Transactional(readOnly = true)
     public Office findById(UUID id) {
         return officeRepository.findById(id).orElse(null);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Office> freeOffices() {
+        return officeRepository.findFreeOffices();
     }
 
     @Transactional(readOnly = true)
@@ -56,8 +59,7 @@ public class OfficeService {
     public Office update(UUID id, Office updated) {
         return officeRepository.findById(id)
                 .map(existing -> {
-                    if (officeRepository.existsByOfficeNumberAndIdNot(
-                            updated.getOfficeNumber(), id)) {
+                    if (officeRepository.existsByOfficeNumberAndIdNot(updated.getOfficeNumber(), id)) {
                         return null;
                     }
                     existing.setName(updated.getName());
@@ -78,8 +80,7 @@ public class OfficeService {
     public String saveOffice(Office office) {
         Office saved = create(office);
         if (saved == null) {
-            return "Office with that number " + office.getOfficeNumber()
-                    + " already exists";
+            return "Office with that number " + office.getOfficeNumber() + " already exists";
         }
         return "Office is saved Successfully";
     }

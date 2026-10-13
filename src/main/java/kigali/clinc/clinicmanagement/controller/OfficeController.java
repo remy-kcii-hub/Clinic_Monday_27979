@@ -5,14 +5,7 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import kigali.clinc.clinicmanagement.domain.Office;
 import kigali.clinc.clinicmanagement.service.OfficeService;
@@ -32,6 +25,11 @@ public class OfficeController {
         return ResponseEntity.ok(service.findAll());
     }
 
+    @GetMapping("/free")
+    public ResponseEntity<?> free() {
+        return ResponseEntity.ok(service.freeOffices());
+    }
+
     @GetMapping("/busiest")
     public ResponseEntity<?> busiest() {
         Optional<Object[]> row = service.busiest();
@@ -43,9 +41,7 @@ public class OfficeController {
     @GetMapping("/{id}")
     public ResponseEntity<?> one(@PathVariable UUID id) {
         Office office = service.findById(id);
-        return office == null
-                ? ResponseEntity.notFound().build()
-                : ResponseEntity.ok(office);
+        return office == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(office);
     }
 
     @PostMapping
@@ -59,9 +55,7 @@ public class OfficeController {
     @PutMapping("/{id}")
     public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody Office office) {
         Office updated = service.update(id, office);
-        return updated == null
-                ? ResponseEntity.notFound().build()
-                : ResponseEntity.ok(updated);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")

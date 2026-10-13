@@ -4,15 +4,7 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import kigali.clinc.clinicmanagement.domain.Patient;
 import kigali.clinc.clinicmanagement.service.PatientService;
@@ -51,12 +43,19 @@ public class PatientController {
         return ResponseEntity.ok(service.frequent(min));
     }
 
+    @GetMapping("/{ssNumber}/upcoming")
+    public ResponseEntity<?> upcoming(@PathVariable String ssNumber) {
+        if (service.findBySsNumber(ssNumber) == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("That patient with that ssnumber does not exist");
+        }
+        return ResponseEntity.ok(service.upcomingAppointments(ssNumber));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<?> one(@PathVariable UUID id) {
         Patient patient = service.findById(id);
-        return patient == null
-                ? ResponseEntity.notFound().build()
-                : ResponseEntity.ok(patient);
+        return patient == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(patient);
     }
 
     @PostMapping
@@ -65,12 +64,9 @@ public class PatientController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable UUID id,
-                                    @RequestBody Patient patient) {
+    public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody Patient patient) {
         Patient updated = service.update(id, patient);
-        return updated == null
-                ? ResponseEntity.notFound().build()
-                : ResponseEntity.ok(updated);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")

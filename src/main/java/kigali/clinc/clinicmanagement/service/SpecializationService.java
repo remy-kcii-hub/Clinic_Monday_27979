@@ -53,8 +53,7 @@ public class SpecializationService {
         return specializationRepository.findById(id)
                 .map(existing -> {
                     if (values.getName() == null
-                            || specializationRepository.existsByNameIgnoreCaseAndIdNot(
-                                    values.getName(), id)) {
+                            || specializationRepository.existsByNameIgnoreCaseAndIdNot(values.getName(), id)) {
                         return null;
                     }
                     existing.setName(values.getName());
@@ -72,8 +71,7 @@ public class SpecializationService {
     }
 
     public Specialization assignDoctor(UUID specializationId, UUID doctorId) {
-        Specialization specialization = specializationRepository
-                .findById(specializationId).orElse(null);
+        Specialization specialization = specializationRepository.findById(specializationId).orElse(null);
         Doctor doctor = doctorRepository.findById(doctorId).orElse(null);
         if (specialization == null || doctor == null) {
             return null;

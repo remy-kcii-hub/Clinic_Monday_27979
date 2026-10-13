@@ -2,32 +2,35 @@ package kigali.clinc.clinicmanagement.domain;
 
 import java.util.UUID;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
-@Entity 
-@Table (name="office")
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "office")
 public class Office {
-    
-    @Id 
-    @GeneratedValue (strategy = GenerationType.UUID)
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-
-    @Column (name="name")
+    @Column(name = "name")
     private String name;
 
-    @Column (name="office_number", unique = true)
+    @Column(name = "office_number", unique = true)
     private int officeNumber;
 
-    @com.fasterxml.jackson.annotation.JsonIgnore
-    @OneToOne (mappedBy = "office")
+    @JsonIgnore
+    @OneToOne(mappedBy = "office")
     private Doctor doctor;
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
     public String getName() {
         return name;
@@ -45,17 +48,7 @@ public class Office {
         this.officeNumber = officeNumber;
     }
 
-    public void setId(UUID id) { this.id = id; }
-
-    public UUID getId() {
-        return id;
-    }
-
     public Doctor getDoctor() {
         return doctor;
     }
-
-
 }
-
-

@@ -10,32 +10,21 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import kigali.clinc.clinicmanagement.domain.Appointment;
 import kigali.clinc.clinicmanagement.domain.AppointmentStatus;
-import kigali.clinc.clinicmanagement.domain.Doctor;
-import kigali.clinc.clinicmanagement.domain.Patient;
 import kigali.clinc.clinicmanagement.service.AppointmentService;
 import kigali.clinc.clinicmanagement.service.DoctorService;
 
 @RestController
-@RequestMapping("/api/appointments")
+@RequestMapping({"/api/appointments", "/api/appointment"})
 public class AppointmentController {
 
     private final AppointmentService service;
     private final DoctorService doctorService;
 
-    public AppointmentController(AppointmentService service,
-                                 DoctorService doctorService) {
+    public AppointmentController(AppointmentService service, DoctorService doctorService) {
         this.service = service;
         this.doctorService = doctorService;
     }
@@ -45,14 +34,21 @@ public class AppointmentController {
         return service.findAll();
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<?> one(@PathVariable UUID id) {
+        Appointment a = service.findById(id);
+        if (a == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(a);
+    }
+
     @GetMapping("/by-status")
     public List<Appointment> byStatus(@RequestParam AppointmentStatus status) {
         return service.findByStatus(status);
     }
 
     @GetMapping("/between")
-    public List<Appointment> between(@RequestParam String start,
-                                     @RequestParam String end) {
+    public List<Appointment> between(@RequestParam String start, @RequestParam String end) {
+    
         return service.findBetween(LocalDate.parse(start), LocalDate.parse(end));
     }
 
@@ -75,12 +71,13 @@ public class AppointmentController {
     public Page<Appointment> page(@RequestParam int page,
                                   @RequestParam int size,
                                   @RequestParam String sort) {
+
         String[] parts = sort.split(",", 2);
-        Sort.Direction direction = parts.length > 1
-                && parts[1].equalsIgnoreCase("desc")
+        Sort.Direction dir = (parts.length > 1 && parts[1].equalsIgnoreCase("desc"))
                 ? Sort.Direction.DESC
                 : Sort.Direction.ASC;
-        return service.page(PageRequest.of(page, size, Sort.by(direction, parts[0])));
+
+        return service.page(PageRequest.of(page, size, Sort.by(dir, parts[0])));
     }
 
     @GetMapping("/doctor/{doctorId}")
@@ -90,45 +87,95 @@ public class AppointmentController {
         return service.byDoctor(doctorId, PageRequest.of(page, size));
     }
 
+    @GetMapping("/doctors/{doctorId}/agenda")
+    public ResponseEntity<?> agenda(@PathVariable UUID doctorId, @RequestParam LocalDate date) {
+        if (doctorService.findById(doctorId) == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("The doctor with that id does not exist");
+        }
+        return ResponseEntity.ok(service.agendaForDoctor(doctorId, date));
+    }
+
     @PostMapping({"", "/save"})
-    public ResponseEntity<?> save(@RequestBody AppointmentRequest request) {
-        Appointment appointment = new Appointment();
+    public ResponseEntity<?> save(@RequestBody Appointment appointment) {
+        if (appointment == null
+                || appointment.getAppointmentDate() == null
+                || appointment.getDoctor() == null
+                || appointment.getDoctor().getId() == null
+                || appointment.getPatient() == null
+                || appointment.getPatient().getId() == null) {
+            return ResponseEntity.badRequest().body("Invalid appointment data");
+        }
 
-        Doctor doctor = new Doctor();
-        doctor.setId(request.doctorId());
+        if (appointment.getAppointmentDate().isBefore(LocalDate.now())) {
+            return ResponseEntity.badRequest().body("Appointment date cannot be in the past");
+        }
 
-        Patient patient = new Patient();
-        patient.setId(request.patientId());
+        appointment.setStatus(AppointmentStatus.SCHEDULED);
 
-        appointment.setDoctor(doctor);
-        appointment.setPatient(patient);
-        appointment.setAppointmentDate(request.appointmentDate());
-        appointment.setReason(request.reason());
-        appointment.setStatus(request.status());
+        Optional<Appointment> saved = service.save(appointment);
+        if (saved.isPresent()) {
+            return ResponseEntity.status(HttpStatus.CREATED).body(saved.get());
+        }
+        return ResponseEntity.status(HttpStatus.CONFLICT).body("Doctor is already booked on that date");
+    }
 
-        Optional<Appointment> result = service.save(appointment);
-        return result.<ResponseEntity<?>>map(
-                        saved -> ResponseEntity.status(HttpStatus.CREATED).body(saved))
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.CONFLICT)
-                        .body("Doctor is already booked on that date"));
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<?> updateStatus(@PathVariable UUID id, @RequestParam AppointmentStatus status) {
+        String msg = service.updateStatus(id, status);
+
+    
+        if (msg.equals("The appointment with that id does not exist")) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(msg);
+        }
+        if (msg.startsWith("Cannot change status")) {
+            return ResponseEntity.badRequest().body(msg);
+        }
+        return ResponseEntity.ok(msg);
+    }
+
+    @PatchMapping("/{id}/reschedule")
+    public ResponseEntity<?> reschedule(@PathVariable UUID id, @RequestParam LocalDate newDate) {
+        String msg = service.reschedule(id, newDate);
+
+        if (msg.equals("The appointment with that id does not exist")) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(msg);
+        }
+        if (msg.equals("Doctor is already booked on that date")) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(msg);
+        }
+        if (!msg.equals("Appointment rescheduled successfully")) {
+            return ResponseEntity.badRequest().body(msg);
+        }
+        return ResponseEntity.ok(msg);
     }
 
     @PatchMapping("/cancel-day")
-    public String cancelDay(@RequestParam UUID doctorId,
-                            @RequestParam LocalDate date) {
+    public String cancelDay(@RequestParam UUID doctorId, @RequestParam LocalDate date) {
         return service.cancelDay(doctorId, date) + " appointments cancelled";
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody Appointment appointment) {
+        Appointment updated = service.update(id, appointment);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> delete(@PathVariable UUID id) {
+        String msg = service.delete(id);
+
+        if (msg.equals("The appointment with that id does not exist")) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(msg);
+        }
+        if (msg.equals("That appointment has prescriptions, delete them first")) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(msg);
+        }
+        return ResponseEntity.ok(msg);
     }
 
     @DeleteMapping("/cancelled-before")
     public String cancelledBefore(@RequestParam LocalDate date) {
         return service.deleteCancelledBefore(date) + " appointments deleted";
-    }
-
-    public record AppointmentRequest(
-            UUID doctorId,
-            UUID patientId,
-            LocalDate appointmentDate,
-            String reason,
-            AppointmentStatus status) {
     }
 }
