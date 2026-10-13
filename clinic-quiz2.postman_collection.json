@@ -1,0 +1,446 @@
+{
+  "info": {
+    "_postman_id": "8d1c5c82-b965-465d-bec1-6ee5e30c1c38",
+    "name": "clinic-quiz2.postman_collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38779362"
+  },
+  "item": [
+    {
+      "name": "Add one specialization to a doctor",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/353bfd19-f80b-4e03-962b-9c8fcd5a6602/specializations/613f0b2d-857b-4b46-8c10-fc55cfbf0d86",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "353bfd19-f80b-4e03-962b-9c8fcd5a6602",
+            "specializations",
+            "613f0b2d-857b-4b46-8c10-fc55cfbf0d86"
+          ]
+        }
+      },
+      "response": "Specialization added to the doctor"
+    },
+    {
+      "name": "Remove one specialization from a doctor",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/353bfd19-f80b-4e03-962b-9c8fcd5a6602/specializations/613f0b2d-857b-4b46-8c10-fc55cfbf0d86",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "353bfd19-f80b-4e03-962b-9c8fcd5a6602",
+            "specializations",
+            "613f0b2d-857b-4b46-8c10-fc55cfbf0d86"
+          ]
+        }
+      },
+      "response": "Specialization removed from the doctor"
+    },
+    {
+      "name": "Free offices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/offices/free",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "offices",
+            "free"
+          ]
+        }
+      },
+      "response": [{"id":"acaf3949-bf94-4c8d-b055-ec9c20f73e30","name":"Annex","officeNumber":104}]
+
+    },
+    {
+      "name": "Move a doctor to another office",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/175b0222-90d5-40b6-a31a-41445e3460e8/office?officeNumber=104",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "175b0222-90d5-40b6-a31a-41445e3460e8",
+            "office"
+          ],
+          "query": [
+            {
+              "key": "officeNumber",
+              "value": "104"
+            }
+          ]
+        }
+      },
+      "response": "Office changed successfully"
+    },
+    {
+      "name": "Safe booking",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"appointmentDate\": \"2026-12-01\",\r\n  \"reason\": \"Consultation\",\r\n  \"status\": \"COMPLETED\",\r\n  \"doctor\": {\r\n    \"id\": \"175b0222-90d5-40b6-a31a-41445e3460e8\"\r\n  },\r\n  \"patient\": {\r\n    \"id\": \"1445e97a-e598-4b60-bce0-b9252c22454d\"\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/save",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "save"
+          ]
+        }
+      },
+      "response": [{"appointmentDate":"2026-12-01","doctor":{"dateOfBirth":"1981-09-30T00:00:00.000Z","firstName":"Samuel","id":"175b0222-90d5-40b6-a31a-41445e3460e8","lastName":"Bizimana","office":{"id":"acaf3949-bf94-4c8d-b055-ec9c20f73e30","name":"Annex","officeNumber":104}},"id":"67ff491b-a9e9-4a52-a255-0a1535324a82","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi","ssNumber":"SS-1001"},"reason":"Consultation","status":"SCHEDULED"}
+]
+    },
+    {
+      "name": "Status flow",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"medicineName\": \"Amoxicillin\",\r\n  \"dosage\": \"1 tablet, 3 times a day\",\r\n  \"durationDays\": 7\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/67e6b573-9711-43d1-bbd3-8ae32ce3b820/status?status=CONFIRMED",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "67e6b573-9711-43d1-bbd3-8ae32ce3b820",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "CONFIRMED"
+            }
+          ]
+        }
+      },
+      "response": "Appointment status updated successfully"
+    },
+    {
+      "name": "Reschedule an appointment",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/appointments/67e6b573-9711-43d1-bbd3-8ae32ce3b820/reschedule?newDate=2026-12-02",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "appointments",
+            "67e6b573-9711-43d1-bbd3-8ae32ce3b820",
+            "reschedule"
+          ],
+          "query": [
+            {
+              "key": "newDate",
+              "value": "2026-12-02"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Write a prescription",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"medicineName\": \"Amoxicillin\",\r\n  \"dosage\": \"1 tablet, 3 times a day\",\r\n  \"durationDays\": 7\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5200/api/prescriptions/save?appointmentId=f3f0d232-6dd7-43d1-9068-ed0fc7f31cbb",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "prescriptions",
+            "save"
+          ],
+          "query": [
+            {
+              "key": "appointmentId",
+              "value": "f3f0d232-6dd7-43d1-9068-ed0fc7f31cbb"
+            }
+          ]
+        }
+      },
+      "response": "Prescription saved successfully"
+    },
+    {
+      "name": "Prescriptions of an appointment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/prescriptions/appointment/f3f0d232-6dd7-43d1-9068-ed0fc7f31cbb",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "prescriptions",
+            "appointment",
+            "f3f0d232-6dd7-43d1-9068-ed0fc7f31cbb"
+          ]
+        }
+      },
+      "response": [{"appointment":{"appointmentDate":"2026-11-02","doctor":{"dateOfBirth":"1975-11-05T00:00:00.000Z","firstName":"Patrick","id":"353bfd19-f80b-4e03-962b-9c8fcd5a6602","lastName":"Habimana","office":{"id":"c75d88f2-bd45-4394-b9a5-de9b72a642f1","name":"Rubavu Branch Health Room","officeNumber":101}},"id":"f3f0d232-6dd7-43d1-9068-ed0fc7f31cbb","patient":{"dateOfBirth":"1987-06-08T00:00:00.000Z","firstName":"Eric","id":"3d248a16-5389-48ce-bd0e-28bba4c82535","lastName":"Nsengiyumva","ssNumber":null},"reason":"Seed appointment","status":"COMPLETED"},"dosage":"1 tablet, 3 times a day","durationDays":7,"id":"165eec5c-ef32-4cf3-8d20-d34be8f77fee","issuedDate":"2026-10-13","medicineName":"Amoxicillin"}]
+
+    },
+    {
+      "name": "Prescription history of a patient",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/prescriptions/patient/SS-1001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "prescriptions",
+            "patient",
+            "SS-1001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Most prescribed medicines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/prescriptions/stats/top-medicines",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "prescriptions",
+            "stats",
+            "top-medicines"
+          ]
+        }
+      },
+      "response": [["Amoxicillin",2]]
+    },
+    {
+      "name": "Doctor workload",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/workload?start=2026-10-01&end=2026-10-31",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "workload"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "2026-10-01"
+            },
+            {
+              "key": "end",
+              "value": "2026-10-31"
+            }
+          ]
+        }
+      },
+      "response": [["Claudine","Mukamana",1]]
+    },
+    {
+      "name": "Doctor's agenda for a day",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/175b0222-90d5-40b6-a31a-41445e3460e8/agenda?date=2026-10-20",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "175b0222-90d5-40b6-a31a-41445e3460e8",
+            "agenda"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-10-20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upcoming appointments of a patient",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/patients/SS-1001/upcoming",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "patients",
+            "SS-1001",
+            "upcoming"
+          ]
+        }
+      },
+      "response": [{"appointmentDate":"2026-10-22","doctor":{"dateOfBirth":"1981-09-30T00:00:00.000Z","firstName":"Samuel","id":"175b0222-90d5-40b6-a31a-41445e3460e8","lastName":"Bizimana","office":{"id":"acaf3949-bf94-4c8d-b055-ec9c20f73e30","name":"Annex","officeNumber":104}},"id":"f5cac308-fdcf-4507-88ad-6e438497471d","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi","ssNumber":"SS-1001"},"reason":"Quiz 2 follow-up","status":"CONFIRMED"},{"appointmentDate":"2026-10-30","doctor":{"dateOfBirth":"1981-09-30T00:00:00.000Z","firstName":"Samuel","id":"175b0222-90d5-40b6-a31a-41445e3460e8","lastName":"Bizimana","office":{"id":"acaf3949-bf94-4c8d-b055-ec9c20f73e30","name":"Annex","officeNumber":104}},"id":"0a6dd00a-07ef-427c-b370-dd7c85a99e05","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi","ssNumber":"SS-1001"},"reason":"Quiz 2 review","status":"SCHEDULED"},{"appointmentDate":"2026-11-01","doctor":{"dateOfBirth":"1984-07-23T00:00:00.000Z","firstName":"Claudine","id":"579ae106-84ff-4722-8743-1c647c840f9d","lastName":"Mukamana","office":null},"id":"67090c4d-06f0-44ec-98d2-e48e28ac023a","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi","ssNumber":"SS-1001"},"reason":"Seed appointment","status":"CONFIRMED"},{"appointmentDate":"2026-12-01","doctor":{"dateOfBirth":"1981-09-30T00:00:00.000Z","firstName":"Samuel","id":"175b0222-90d5-40b6-a31a-41445e3460e8","lastName":"Bizimana","office":{"id":"acaf3949-bf94-4c8d-b055-ec9c20f73e30","name":"Annex","officeNumber":104}},"id":"67ff491b-a9e9-4a52-a255-0a1535324a82","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi","ssNumber":"SS-1001"},"reason":"Consultation","status":"SCHEDULED"},{"appointmentDate":"2026-12-02","doctor":{"dateOfBirth":"1981-09-30T00:00:00.000Z","firstName":"Samuel","id":"175b0222-90d5-40b6-a31a-41445e3460e8","lastName":"Bizimana","office":{"id":"acaf3949-bf94-4c8d-b055-ec9c20f73e30","name":"Annex","officeNumber":104}},"id":"3a456cae-bb2b-4178-8b46-1cce90316a1b","patient":{"dateOfBirth":"1995-10-27T00:00:00.000Z","firstName":"Beata","id":"1445e97a-e598-4b60-bce0-b9252c22454d","lastName":"Mutesi","ssNumber":"SS-1001"},"reason":"Quiz 2 consultation","status":"SCHEDULED"}]
+
+    },
+    {
+      "name": "Search doctors by name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/doctors/search?name=gis",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "doctors",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "gis"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Clinic dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5200/api/dashboard/summary",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5200",
+          "path": [
+            "api",
+            "dashboard",
+            "summary"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
